@@ -1,3 +1,5 @@
+# Database parameters come from the local .env (see .env.example); they are never baked into the image.
+#   docker compose run --rm toolshed-importer
 services:
   toolshed-importer:
     image: ghcr.io/inab/toolshed-importer:latest
@@ -5,5 +7,5 @@ services:
     restart: "no"
     env_file:
       - .env
-    volumes:
-      - ./toolshed-logs:/toolshed/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

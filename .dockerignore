@@ -1,0 +1,10 @@
+# Allowlist: deny everything, then add back exactly what the image needs.
+# This keeps .env (database credentials), logs and caches out of the image.
+# A new source module must be added here or the image fails on import.
+*
+
+!main.py
+!utils.py
+!galaxy_metadata.py
+!repos_metadata_importer.py
+!requirements.txt

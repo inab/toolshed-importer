@@ -4,6 +4,26 @@
 This program extracts metadata from Galaxy Toolshed repositories metadata and pushes it to a MongoDB database. 
 
 
+## Docker
+
+CI builds and pushes `ghcr.io/inab/toolshed-importer` when a tag `v<version>` is pushed or a GitHub Release is published (image tags `v<version>` and `latest`). The version lives in `pyproject.toml` (`project.version`) and must match the tag:
+
+```sh
+# after bumping project.version in pyproject.toml and committing
+git tag v<version> && git push origin v<version>
+```
+
+Database parameters are **never** stored in the image. Keep them in a local `.env` (start from `.env.example`; it is git- and docker-ignored) and pass it at run time:
+
+```sh
+cp .env.example .env   # fill in MONGO_* values
+docker run --rm --env-file .env ghcr.io/inab/toolshed-importer:latest
+# or
+docker compose run --rm toolshed-importer
+```
+
+Use `host.docker.internal` as `MONGO_HOST` to reach a MongoDB running on the Docker host.
+
 ## Set-up and Usage
 
 ### Option 1 (RECOMENDED) - Docker container 

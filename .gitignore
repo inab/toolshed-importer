@@ -1,3 +1,7 @@
 .env
 logs/*
 *.log
+.env.*
+!.env.example
+__pycache__/
+.pip_cache/
